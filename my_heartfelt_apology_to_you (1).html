@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I'm So Sorry, my puttuu</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Great Vibes, Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blush: {
+              50: '#FFF0F5',
+              100: '#FFE4EE',
+              200: '#FFD1DC',
+              300: '#FFB6C1',
+              400: '#F497B6',
+            },
+            rosegold: {
+              DEFAULT: '#B76E79',
+              light: '#D49A9F',
+              dark: '#96525C',
+            },
+            charcoal: '#4A353B',
+          },
+          fontFamily: {
+            script: ['"Great Vibes"', 'cursive'],
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 20px 50px -15px rgba(183, 110, 121, 0.22)',
+            glow: '0 0 30px rgba(255, 182, 193, 0.65)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom romantic accents, glassmorphism & smooth animations */
+    body {
+      background: radial-gradient(circle at top left, #FFF0F5 0%, #FFE4EE 45%, #FFD1DC 100%);
+      color: #4A353B;
+      overflow-x: hidden;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .glass-pink {
+      background: linear-gradient(135deg, rgba(255, 240, 245, 0.85), rgba(255, 209, 220, 0.65));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    /* Scroll reveal transitions */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Interactive Envelope Styling */
+    .envelope-wrapper {
+      perspective: 1200px;
+    }
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.3s ease;
+    }
+    .envelope-open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 0;
+    }
+    .letter-sheet {
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+
+    /* Subtle floating pulse */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    /* Burst heart particle */
+    @keyframes burstUp {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.6) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(1.3) rotate(var(--rot));
+      }
+    }
+    .burst-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      animation: burstUp 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-blush-300 selection:text-charcoal relative">
+
+  <!-- Ambient Floating Petals & Hearts Canvas -->
+  <canvas id="petalCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="relative z-10">
+
+    <!-- 1. HERO SECTION -->
+    <section class="min-h-screen flex flex-col items-center justify-center text-center px-5 py-20 relative">
+      <div class="max-w-3xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-rosegold-dark text-xs sm:text-sm font-medium mb-6 shadow-sm animate-float">
+          <span>🌸</span>
+          <span>From the deepest part of my heart</span>
+        </div>
+
+        <h1 class="font-script text-6xl sm:text-7xl md:text-8xl text-rosegold-dark leading-tight mb-4 drop-shadow-sm">
+          I'm So Sorry, my puttuu
+        </h1>
+
+        <p class="font-serif italic text-xl sm:text-2xl text-charcoal/85 mb-6 max-w-xl mx-auto">
+          "You gave me your heart, and today I let my own overthinking get in the way of how deeply I cherish you."
+        </p>
+
+        <p class="text-sm sm:text-base text-charcoal/75 max-w-lg mx-auto leading-relaxed mb-10">
+          I built this little corner of the internet just for you—because a simple text could never hold how sorry I am, or how much you truly mean to me.
+        </p>
+
+        <a href="#letter-section" class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-rosegold to-rosegold-light text-white font-medium text-sm sm:text-base shadow-soft hover:shadow-glow hover:-translate-y-0.5 transition-all duration-300">
+          <span>Read My Heart</span>
+          <span class="text-lg">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. AN HONEST LETTER (Interactive Envelope / Unfolding Note) -->
+    <section id="letter-section" class="py-20 px-5 sm:px-8 max-w-4xl mx-auto reveal">
+      <div class="text-center mb-10">
+        <span class="text-xs uppercase tracking-[0.25em] text-rosegold font-semibold">Unfiltered & Honest</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mt-2">A Letter From My Heart to Yours</h2>
+        <p class="text-sm text-charcoal/70 mt-2">Tap the wax seal below to open my letter to you</p>
+      </div>
+
+      <!-- Envelope Trigger Card -->
+      <div id="envelopeCard" class="envelope-wrapper max-w-2xl mx-auto">
+        <div id="closedEnvelope" class="glass-pink rounded-3xl p-8 sm:p-12 text-center shadow-soft border border-white/90 relative overflow-hidden cursor-pointer group transition-all duration-500 hover:shadow-glow">
+          <!-- Decorative Envelope Lines -->
+          <div class="w-20 h-20 mx-auto mb-5 rounded-full bg-gradient-to-br from-rosegold to-rosegold-dark text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+            <span class="font-script text-3xl">Love</span>
+          </div>
+          <h3 class="font-serif text-2xl text-charcoal mb-2">For my puttuu</h3>
+          <p class="text-sm text-charcoal/70 mb-6">Tap to break the seal and read what I wish I had said calmly today</p>
+          <span class="inline-block px-6 py-2.5 rounded-full bg-white/85 text-rosegold-dark text-xs font-semibold tracking-wider uppercase shadow-sm group-hover:bg-white transition">
+            Open Letter 💌
+          </span>
+        </div>
+
+        <!-- Unfolded Letter Content -->
+        <div id="openedLetter" class="hidden glass-card rounded-3xl p-7 sm:p-12 shadow-soft border border-white relative">
+          <div class="flex items-center justify-between border-b border-blush-200 pb-4 mb-6">
+            <span class="font-script text-3xl sm:text-4xl text-rosegold-dark">Dearest my puttuu,</span>
+            <button id="foldLetterBtn" class="text-xs text-rosegold hover:text-rosegold-dark underline cursor-pointer">Fold Letter</button>
+          </div>
+
+          <div class="space-y-5 text-sm sm:text-base text-charcoal/85 leading-relaxed">
+            <p>
+              I am writing this with a heavy heart because I know I hurt you today—and you did not deserve a single ounce of that pain.
+            </p>
+            <p>
+              When I questioned you, spiraled into doubt, and asked for your Instagram password, <strong>it had nothing to do with who you are.</strong> You have never been anything less than genuine with me. That entire storm came from my own overthinking—a voice inside my head that got loud, anxious, and irrational, making me act out of fear instead of the love I have for you.
+            </p>
+            <p>
+              Even when you initially said no—which was completely your right—I let my insecurities twist things into thinking you didn't love me. And even though you eventually gave me your password just to calm my mind, seeing you hurt and upset because I made you feel untrusted breaks my heart. You shouldn't ever have to prove your loyalty to the person who is supposed to be your safe place.
+            </p>
+            <p>
+              I am not making excuses for how I acted. I take full responsibility. My overthinking is my battle to manage, not a burden for you to carry. Thank you for loving me even when I made it hard today.
+            </p>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-blush-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p class="text-xs uppercase tracking-widest text-charcoal/60">Forever yours,</p>
+              <p class="font-script text-3xl text-rosegold-dark mt-1">The one who loves you endlessly</p>
+            </div>
+            <span class="text-2xl">🌷</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DIFFERENT WAYS I'M SAYING SORRY (Interactive Tabs & Cards) -->
+    <section class="py-20 px-5 sm:px-8 max-w-5xl mx-auto reveal">
+      <div class="text-center mb-12">
+        <span class="text-xs uppercase tracking-[0.25em] text-rosegold font-semibold">Every Angle of My Regret</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mt-2">Different Ways I'm Saying Sorry</h2>
+        <p class="text-sm sm:text-base text-charcoal/70 mt-2 max-w-xl mx-auto">
+          Because one "I'm sorry" isn't enough—tap each card to read every apology you deserve to hear.
+        </p>
+      </div>
+
+      <!-- Interactive Category Tabs -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-8" id="apologyTabs">
+        <button data-index="0" class="apology-tab active px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition cursor-pointer bg-rosegold text-white shadow-md">
+          1. The Honest Sorry
+        </button>
+        <button data-index="1" class="apology-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition cursor-pointer glass-card text-charcoal hover:bg-white">
+          2. The Trust Sorry
+        </button>
+        <button data-index="2" class="apology-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition cursor-pointer glass-card text-charcoal hover:bg-white">
+          3. The Gentle Sorry
+        </button>
+        <button data-index="3" class="apology-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition cursor-pointer glass-card text-charcoal hover:bg-white">
+          4. The Future Sorry
+        </button>
+      </div>
+
+      <!-- Active Apology Display Card -->
+      <div class="glass-card rounded-3xl p-8 sm:p-12 max-w-3xl mx-auto shadow-soft text-center transition-all duration-500 border border-white">
+        <div id="apologyIcon" class="w-16 h-16 rounded-2xl bg-blush-100 text-3xl flex items-center justify-center mx-auto mb-5 shadow-inner">
+          💭
+        </div>
+        <h3 id="apologyTitle" class="font-serif text-2xl sm:text-3xl font-semibold text-rosegold-dark mb-4">
+          The Honest Sorry
+        </h3>
+        <p id="apologyQuote" class="font-serif italic text-lg sm:text-xl text-charcoal mb-4 leading-relaxed">
+          "I'm sorry for letting my overthinking speak louder than my love for you."
+        </p>
+        <p id="apologyDetail" class="text-sm sm:text-base text-charcoal/75 max-w-xl mx-auto leading-relaxed">
+          My mind created problems that never existed in reality. You deserve a partner who trusts your heart, not someone who lets anxious thoughts cloud what we have.
+        </p>
+      </div>
+
+      <!-- Extra Random Apology & Love Note Generator -->
+      <div class="mt-10 text-center">
+        <div id="extraNoteBox" class="hidden max-w-xl mx-auto mb-5 glass-pink rounded-2xl p-5 border border-white shadow-sm">
+          <p id="extraNoteText" class="text-sm sm:text-base font-medium text-charcoal italic"></p>
+        </div>
+        <button id="generateNoteBtn" class="inline-flex items-center gap-2 px-6 py-3 rounded-full glass-card text-rosegold-dark font-medium text-xs sm:text-sm shadow-sm hover:shadow-md hover:bg-white transition cursor-pointer">
+          <span>✨</span>
+          <span>Tap for Another Reason I'm Sorry & Love You</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. WHY I LOVE YOU SO MUCH (Glassmorphic Grid) -->
+    <section class="py-20 px-5 sm:px-8 max-w-6xl mx-auto reveal">
+      <div class="text-center mb-12">
+        <span class="text-xs uppercase tracking-[0.25em] text-rosegold font-semibold">Beyond Today's Mistake</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mt-2">Why I Love You So Much</h2>
+        <p class="text-sm sm:text-base text-charcoal/70 mt-2 max-w-xl mx-auto">
+          Even when my mind gets noisy, one thing has never been in doubt: how deeply I adore everything about you.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Love Card 1 -->
+        <div class="glass-card rounded-3xl p-7 shadow-soft hover:-translate-y-1.5 hover:shadow-glow transition-all duration-300 border border-white">
+          <div class="w-12 h-12 rounded-2xl bg-blush-100 flex items-center justify-center text-2xl mb-4">🤍</div>
+          <h3 class="font-serif text-xl font-semibold text-charcoal mb-2">Your Pure & Loyal Heart</h3>
+          <p class="text-sm text-charcoal/75 leading-relaxed">
+            You love with sincerity and grace. Even when I hurt you today, you still cared enough to reassure me—and I will never take that kindness for granted.
+          </p>
+        </div>
+
+        <!-- Love Card 2 -->
+        <div class="glass-card rounded-3xl p-7 shadow-soft hover:-translate-y-1.5 hover:shadow-glow transition-all duration-300 border border-white">
+          <div class="w-12 h-12 rounded-2xl bg-blush-100 flex items-center justify-center text-2xl mb-4">✨</div>
+          <h3 class="font-serif text-xl font-semibold text-charcoal mb-2">The Peace You Bring Me</h3>
+          <p class="text-sm text-charcoal/75 leading-relaxed">
+            Your voice, your laugh, and simply knowing you're in my life make every ordinary day brighter. You are my favorite person in every room.
+          </p>
+        </div>
+
+        <!-- Love Card 3 -->
+        <div class="glass-card rounded-3xl p-7 shadow-soft hover:-translate-y-1.5 hover:shadow-glow transition-all duration-300 border border-white">
+          <div class="w-12 h-12 rounded-2xl bg-blush-100 flex items-center justify-center text-2xl mb-4">🌸</div>
+          <h3 class="font-serif text-xl font-semibold text-charcoal mb-2">Your Strength & Boundaries</h3>
+          <p class="text-sm text-charcoal/75 leading-relaxed">
+            I admire how self-respecting and genuine you are. Loving you means respecting your space, your trust, and the person you are.
+          </p>
+        </div>
+
+        <!-- Love Card 4 -->
+        <div class="glass-card rounded-3xl p-7 shadow-soft hover:-translate-y-1.5 hover:shadow-glow transition-all duration-300 border border-white">
+          <div class="w-12 h-12 rounded-2xl bg-blush-100 flex items-center justify-center text-2xl mb-4">🌷</div>
+          <h3 class="font-serif text-xl font-semibold text-charcoal mb-2">The Little Things You Do</h3>
+          <p class="text-sm text-charcoal/75 leading-relaxed">
+            The way you care, the way you listen, and all the small moments we share mean more to me than words could ever capture.
+          </p>
+        </div>
+
+        <!-- Love Card 5 -->
+        <div class="glass-card rounded-3xl p-7 shadow-soft hover:-translate-y-1.5 hover:shadow-glow transition-all duration-300 border border-white">
+          <div class="w-12 h-12 rounded-2xl bg-blush-100 flex items-center justify-center text-2xl mb-4">🕊️</div>
+          <h3 class="font-serif text-xl font-semibold text-charcoal mb-2">Our Future Together</h3>
+          <p class="text-sm text-charcoal/75 leading-relaxed">
+            I don't just love you for today—I want to grow better, calmer, and stronger for all the tomorrows we get to spend side by side.
+          </p>
+        </div>
+
+        <!-- Love Card 6 -->
+        <div class="glass-card rounded-3xl p-7 shadow-soft hover:-translate-y-1.5 hover:shadow-glow transition-all duration-300 border border-white">
+          <div class="w-12 h-12 rounded-2xl bg-blush-100 flex items-center justify-center text-2xl mb-4">💞</div>
+          <h3 class="font-serif text-xl font-semibold text-charcoal mb-2">Simply Being You</h3>
+          <p class="text-sm text-charcoal/75 leading-relaxed">
+            You don't ever have to prove anything to me. Just being yourself is more than enough to make me fall for you over and over again.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MY PROMISES TO YOU (Interactive Vow Cards) -->
+    <section class="py-20 px-5 sm:px-8 max-w-4xl mx-auto reveal">
+      <div class="text-center mb-12">
+        <span class="text-xs uppercase tracking-[0.25em] text-rosegold font-semibold">Actions Over Words</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mt-2">My Promises Moving Forward</h2>
+        <p class="text-sm sm:text-base text-charcoal/70 mt-2">
+          Tap each vow to seal my promise to you
+        </p>
+      </div>
+
+      <div class="space-y-4" id="promisesList">
+        <!-- Promise 1 -->
+        <div class="promise-item glass-card rounded-2xl p-5 sm:p-6 shadow-sm border border-white flex items-start gap-4 cursor-pointer hover:bg-white/90 transition">
+          <div class="promise-check w-7 h-7 rounded-full border-2 border-rosegold flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+            <span class="text-white text-xs hidden">✓</span>
+          </div>
+          <div>
+            <h3 class="font-serif text-lg sm:text-xl font-semibold text-charcoal">I will tame my overthinking instead of projecting it onto you</h3>
+            <p class="text-sm text-charcoal/75 mt-1">
+              When anxious thoughts show up, I will pause, breathe, and talk to you calmly instead of letting fear turn into accusations.
+            </p>
+          </div>
+        </div>
+
+        <!-- Promise 2 -->
+        <div class="promise-item glass-card rounded-2xl p-5 sm:p-6 shadow-sm border border-white flex items-start gap-4 cursor-pointer hover:bg-white/90 transition">
+          <div class="promise-check w-7 h-7 rounded-full border-2 border-rosegold flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+            <span class="text-white text-xs hidden">✓</span>
+          </div>
+          <div>
+            <h3 class="font-serif text-lg sm:text-xl font-semibold text-charcoal">I will respect your privacy and trust you wholeheartedly</h3>
+            <p class="text-sm text-charcoal/75 mt-1">
+              Love is built on trust, never surveillance. I will never ask for passwords or put you in a position where you feel doubted again.
+            </p>
+          </div>
+        </div>
+
+        <!-- Promise 3 -->
+        <div class="promise-item glass-card rounded-2xl p-5 sm:p-6 shadow-sm border border-white flex items-start gap-4 cursor-pointer hover:bg-white/90 transition">
+          <div class="promise-check w-7 h-7 rounded-full border-2 border-rosegold flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+            <span class="text-white text-xs hidden">✓</span>
+          </div>
+          <div>
+            <h3 class="font-serif text-lg sm:text-xl font-semibold text-charcoal">I will always choose patience, gentleness, and respect</h3>
+            <p class="text-sm text-charcoal/75 mt-1">
+              Even in difficult conversations, you will always be met with kindness and the warmth you deserve.
+            </p>
+          </div>
+        </div>
+
+        <!-- Promise 4 -->
+        <div class="promise-item glass-card rounded-2xl p-5 sm:p-6 shadow-sm border border-white flex items-start gap-4 cursor-pointer hover:bg-white/90 transition">
+          <div class="promise-check w-7 h-7 rounded-full border-2 border-rosegold flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+            <span class="text-white text-xs hidden">✓</span>
+          </div>
+          <div>
+            <h3 class="font-serif text-lg sm:text-xl font-semibold text-charcoal">I will remind you every day how cherished you are</h3>
+            <p class="text-sm text-charcoal/75 mt-1">
+              You will never have to wonder where you stand with me—because my heart belongs completely to you.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PEACE OFFERING / VIRTUAL HUG FOOTER -->
+    <footer class="py-24 px-5 text-center relative reveal">
+      <div class="max-w-2xl mx-auto glass-pink rounded-3xl p-8 sm:p-12 shadow-soft border border-white">
+        <span class="text-3xl mb-3 inline-block">🧸</span>
+        <h2 class="font-script text-4xl sm:text-5xl text-rosegold-dark mb-3">
+          No Rush, No Pressure, my puttuu
+        </h2>
+        <p class="text-sm sm:text-base text-charcoal/80 max-w-md mx-auto leading-relaxed mb-8">
+          Take all the time you need to feel okay again. Whenever you're ready, tap the button below to accept a warm virtual hug from someone who loves you more than words can say.
+        </p>
+
+        <button id="hugBtn" class="px-8 py-4 rounded-full bg-gradient-to-r from-rosegold to-rosegold-light text-white font-semibold text-sm sm:text-base shadow-soft hover:shadow-glow hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer">
+          Send a Virtual Hug 🤍
+        </button>
+
+        <div id="hugResponse" class="hidden mt-6 p-4 rounded-2xl bg-white/80 text-rosegold-dark font-medium text-sm sm:text-base animate-fade-in">
+          💖 Wrapping you in the biggest, gentlest hug right now. I love you endlessly, my puttuu.
+        </div>
+      </div>
+
+      <p class="text-xs text-charcoal/50 mt-10">
+        Made with all my love & sincerest apologies • Just for my puttuu
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Interactive Envelope / Letter Reveal
+      const closedEnvelope = document.getElementById('closedEnvelope');
+      const openedLetter = document.getElementById('openedLetter');
+      const foldLetterBtn = document.getElementById('foldLetterBtn');
+
+      closedEnvelope.addEventListener('click', () => {
+        closedEnvelope.classList.add('hidden');
+        openedLetter.classList.remove('hidden');
+      });
+
+      foldLetterBtn.addEventListener('click', () => {
+        openedLetter.classList.add('hidden');
+        closedEnvelope.classList.remove('hidden');
+      });
+
+      // 2. Different Ways I'm Saying Sorry (Tabs)
+      const apologies = [
+        {
+          icon: '💭',
+          title: 'The Honest Sorry',
+          quote: '"I\'m sorry for letting my overthinking speak louder than my love for you."',
+          detail: 'My mind created problems that never existed in reality. You deserve a partner who trusts your heart, not someone who lets anxious thoughts cloud what we have.'
+        },
+        {
+          icon: '🔐',
+          title: 'The Trust Sorry',
+          quote: '"I\'m sorry for asking for your password and making you feel like you had to prove your loyalty to me."',
+          detail: 'You shouldn\'t ever feel cornered or doubted by the person who loves you. Thank you for trying to reassure me even when it hurt you—I never want you to feel untrusted again.'
+        },
+        {
+          icon: '🕊️',
+          title: 'The Gentle Sorry',
+          quote: '"I\'m sorry for turning a moment that needed calm love into a fight that hurt your heart."',
+          detail: 'When I felt insecure, I should have held your hand and shared how I felt gently—never argued or made you feel like you didn\'t love me enough.'
+        },
+        {
+          icon: '🌱',
+          title: 'The Future Sorry',
+          quote: '"I\'m sorry for the hurt today—I promise to work on my insecurities so you never carry their weight again."',
+          detail: 'An apology only matters when it leads to change. I am committed to becoming calmer, more secure, and a better partner for you every single day.'
+        }
+      ];
+
+      const tabs = document.querySelectorAll('.apology-tab');
+      const apologyIcon = document.getElementById('apologyIcon');
+      const apologyTitle = document.getElementById('apologyTitle');
+      const apologyQuote = document.getElementById('apologyQuote');
+      const apologyDetail = document.getElementById('apologyDetail');
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const idx = parseInt(tab.getAttribute('data-index'), 10);
+          const item = apologies[idx];
+
+          tabs.forEach(t => {
+            t.classList.remove('bg-rosegold', 'text-white', 'shadow-md');
+            t.classList.add('glass-card', 'text-charcoal');
+          });
+          tab.classList.remove('glass-card', 'text-charcoal');
+          tab.classList.add('bg-rosegold', 'text-white', 'shadow-md');
+
+          apologyIcon.textContent = item.icon;
+          apologyTitle.textContent = item.title;
+          apologyQuote.textContent = item.quote;
+          apologyDetail.textContent = item.detail;
+        });
+      });
+
+      // Extra Sweet Messages Generator
+      const extraNotes = [
+        "I'm sorry for doubting you when all you've ever done is love me genuinely, my puttuu.",
+        "My overthinking made me forget how lucky I am to call you mine—I'm so sorry, my puttuu.",
+        "I love you more than my fears, more than my insecurities, and more than yesterday.",
+        "You deserve peace, trust, and a love that feels effortless—and that's what I want to give you.",
+        "I hate that I made you upset today, my puttuu. Your smile is my favorite thing in this world.",
+        "Thank you for being patient with me even when I wasn't at my best."
+      ];
+      let noteIdx = 0;
+      const generateNoteBtn = document.getElementById('generateNoteBtn');
+      const extraNoteBox = document.getElementById('extraNoteBox');
+      const extraNoteText = document.getElementById('extraNoteText');
+
+      generateNoteBtn.addEventListener('click', () => {
+        extraNoteBox.classList.remove('hidden');
+        extraNoteText.textContent = `"${extraNotes[noteIdx]}"`;
+        noteIdx = (noteIdx + 1) % extraNotes.length;
+      });
+
+      // 4. Interactive Promises Checklist
+      const promiseItems = document.querySelectorAll('.promise-item');
+      promiseItems.forEach(item => {
+        item.addEventListener('click', () => {
+          const checkCircle = item.querySelector('.promise-check');
+          const checkMark = checkCircle.querySelector('span');
+          const isChecked = checkCircle.classList.contains('bg-rosegold');
+
+          if (!isChecked) {
+            checkCircle.classList.add('bg-rosegold');
+            checkMark.classList.remove('hidden');
+            item.classList.add('ring-2', 'ring-rosegold/40');
+          } else {
+            checkCircle.classList.remove('bg-rosegold');
+            checkMark.classList.add('hidden');
+            item.classList.remove('ring-2', 'ring-rosegold/40');
+          }
+        });
+      });
+
+      // 5. Virtual Hug Button with Heart Burst Animation
+      const hugBtn = document.getElementById('hugBtn');
+      const hugResponse = document.getElementById('hugResponse');
+
+      const spawnHeartBurst = (x, y) => {
+        const symbols = ['💖', '🌸', '🤍', '💕', '🌷', '✨'];
+        for (let i = 0; i < 24; i++) {
+          const el = document.createElement('span');
+          el.className = 'burst-particle text-xl sm:text-2xl';
+          el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+          el.style.left = `${x}px`;
+          el.style.top = `${y}px`;
+
+          const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.4;
+          const dist = 80 + Math.random() * 140;
+          el.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+          el.style.setProperty('--ty', `${Math.sin(angle) * dist - 60}px`);
+          el.style.setProperty('--rot', `${(Math.random() - 0.5) * 90}deg`);
+
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 1450);
+        }
+      };
+
+      hugBtn.addEventListener('click', (e) => {
+        const rect = hugBtn.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        spawnHeartBurst(cx, cy);
+        hugResponse.classList.remove('hidden');
+        hugBtn.textContent = 'Hug Received 💖 (Tap Again Anytime)';
+      });
+
+      // 6. Scroll Reveal IntersectionObserver
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+      // 7. Ambient Floating Petals & Hearts Canvas
+      const canvas = document.getElementById('petalCanvas');
+      const ctx = canvas.getContext('2d');
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const particles = Array.from({ length: 28 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: 6 + Math.random() * 8,
+        speedY: 0.4 + Math.random() * 0.8,
+        speedX: (Math.random() - 0.5) * 0.6,
+        opacity: 0.25 + Math.random() * 0.4,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.02,
+        isHeart: Math.random() > 0.55
+      }));
+
+      const drawHeart = (ctx, x, y, size) => {
+        ctx.beginPath();
+        const topCurveHeight = size * 0.3;
+        ctx.moveTo(x, y + topCurveHeight);
+        ctx.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topCurveHeight);
+        ctx.bezierCurveTo(x - size / 2, y + (size + topCurveHeight) / 2, x, y + (size + topCurveHeight) / 1.4, x, y + size);
+        ctx.bezierCurveTo(x, y + (size + topCurveHeight) / 1.4, x + size / 2, y + (size + topCurveHeight) / 2, x + size / 2, y + topCurveHeight);
+        ctx.bezierCurveTo(x + size / 2, y, x, y, x, y + topCurveHeight);
+        ctx.closePath();
+        ctx.fill();
+      };
+
+      const animateParticles = () => {
+        ctx.clearRect(0, 0, width, height);
+        particles.forEach(p => {
+          p.y += p.speedY;
+          p.x += p.speedX + Math.sin(p.angle) * 0.3;
+          p.angle += p.spin;
+
+          if (p.y > height + 20) {
+            p.y = -20;
+            p.x = Math.random() * width;
+          }
+          if (p.x > width + 20) p.x = -20;
+          if (p.x < -20) p.x = width + 20;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.fillStyle = p.isHeart
+            ? `rgba(183, 110, 121, ${p.opacity})`
+            : `rgba(255, 182, 193, ${p.opacity + 0.15})`;
+
+          if (p.isHeart) {
+            drawHeart(ctx, 0, -p.size / 2, p.size);
+          } else {
+            // Soft cherry blossom petal shape
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.size * 0.65, p.size * 0.38, 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        });
+        requestAnimationFrame(animateParticles);
+      };
+
+      animateParticles();
+    });
+  </script>
+</body>
+</html>
